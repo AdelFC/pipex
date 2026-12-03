@@ -83,7 +83,10 @@ int	main(int argc, char **argv, char **envp)
 	int	pid2;
 
 	if (argc != 5)
-		ft_error("Error: invalid number of arguments");
+	{
+		ft_putendl_fd("Usage: ./pipex infile \"cmd1\" \"cmd2\" outfile", 2);
+		return (EXIT_FAILURE);
+	}
 	if (pipe(fd) == -1)
 		ft_error("Error: pipe failed");
 	pid1 = ft_process1(fd, argv, envp);

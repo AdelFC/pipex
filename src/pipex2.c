@@ -45,14 +45,14 @@ void	ft_exe(char *cmd, char **envp)
 	path = ft_find_path(envp);
 	if (!path)
 	{
-		execve(cmd, command, envp);
+		execve(command[0], command, envp);
 		ft_free_array(command);
 		ft_error("Error: command not found");
 	}
-	ft_execve_paths(command, path, envp, cmd);
+	ft_execve_paths(command, path, envp);
 }
 
-void	ft_execve_paths(char **command, char **path, char **envp, char *cmd)
+void	ft_execve_paths(char **command, char **path, char **envp)
 {
 	int		i;
 	char	*full_path;
@@ -74,7 +74,7 @@ void	ft_execve_paths(char **command, char **path, char **envp, char *cmd)
 		free(full_path);
 		i++;
 	}
-	execve(cmd, command, envp);
+	execve(command[0], command, envp);
 	ft_free_array(command);
 	ft_free_array(path);
 	ft_error("Error: command not found");

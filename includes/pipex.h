@@ -26,7 +26,7 @@
 void	ft_error(char *str);
 char	**ft_find_path(char **envp);
 void	ft_exe(char *cmd, char **envp);
-void	ft_execve_paths(char **command, char **path, char **envp, char *cmd);
+void	ft_execve_paths(char **command, char **path, char **envp);
 char	*ft_join_path(char const *dir, char sep, char const *cmd);
 void	ft_free_array(char **array);
 
