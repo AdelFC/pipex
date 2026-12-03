@@ -1,0 +1,5 @@
+# Build output
+pipex
+obj/
+*.o
+*.a
